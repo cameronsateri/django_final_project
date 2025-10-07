@@ -15,24 +15,29 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # added for project
+    path('', include('home.urls')),
+    path('profiles/', include('profiles.urls')),
+    path('search/', include('search_animals.urls')),
+    path('animal/', include('animal_detail.urls')),
 ]
 
 # Use include() to add paths from the catalog application (LAB03)
-from django.urls import include
+# from django.urls import include
 
-urlpatterns += [
-    path('catalog/', include('catalog.urls')),
-]
+# urlpatterns += [
+#     path('catalog/', include('catalog.urls')),
+# ]
 
-# Add URL maps to redirect the base URL to our application (LAB03)
-from django.views.generic import RedirectView
-urlpatterns += [
-    path('', RedirectView.as_view(url='catalog/', permanent=True)),
-]
+# # Add URL maps to redirect the base URL to our application (LAB03)
+# from django.views.generic import RedirectView
+# urlpatterns += [
+#     path('', RedirectView.as_view(url='catalog/', permanent=True)),
+# ]
 
 # Use static() to add URL mapping to serve static files during development (only) (LAB03)
 from django.conf import settings

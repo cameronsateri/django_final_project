@@ -34,7 +34,7 @@ class Migration(migrations.Migration):
                 ('title', models.CharField(max_length=200)),
                 ('summary', models.TextField(help_text='Enter a brief description of the book', max_length=1000)),
                 ('isbn', models.CharField(help_text='13 Character <a href="https://www.isbn-international.org/content/what-isbn">ISBN number</a>', max_length=13, unique=True, verbose_name='ISBN')),
-                ('author', models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, to='catalog.author')),
+                ('author', models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, to='search_animals.author')),
             ],
         ),
         migrations.CreateModel(
@@ -44,7 +44,7 @@ class Migration(migrations.Migration):
                 ('imprint', models.CharField(max_length=200)),
                 ('due_back', models.DateField(blank=True, null=True)),
                 ('status', models.CharField(blank=True, choices=[('m', 'Maintenance'), ('o', 'On loan'), ('a', 'Available'), ('r', 'Reserved')], default='m', help_text='Book availability', max_length=1)),
-                ('book', models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, to='catalog.book')),
+                ('book', models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, to='search_animals.book')),
             ],
             options={
                 'ordering': ['due_back'],
@@ -63,6 +63,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='book',
             name='genre',
-            field=models.ManyToManyField(help_text='Select a genre for this book', to='catalog.genre'),
+            field=models.ManyToManyField(help_text='Select a genre for this book', to='search_animals.genre'),
         ),
     ]
